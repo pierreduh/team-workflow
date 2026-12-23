@@ -1,6 +1,6 @@
 # Équipage
 
-Français · [English](README.en.md)
+Français · [English (Teamworkflow)](README.en.md)
 
 Équipage aide une équipe de 2 à 6 personnes, chacune avec ses propres agents de programmation, à travailler dans le même dépôt. Un fichier `equipe.yml` dit qui possède quoi et avec quelles ressources. L'outil en tire deux choses :
 
