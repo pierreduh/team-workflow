@@ -1,13 +1,13 @@
 # Équipage
 
+Français · [English](README.en.md)
+
 Équipage aide une équipe de 2 à 6 personnes, chacune avec ses propres agents de programmation, à travailler dans le même dépôt. Un fichier `equipe.yml` dit qui possède quoi et avec quelles ressources. L'outil en tire deux choses :
 
 - **une protection des domaines** : une modification hors du domaine de son auteur est signalée, puis bloquée tant que le propriétaire ne l'a pas approuvée ;
 - **une répartition des issues** selon les spécialités, les jetons, le temps et les priorités.
 
 Il complète [Multica](https://github.com/multica-ai/multica) et GitHub, mais fonctionne aussi sans Multica. Ce projet est indépendant : il n'est ni affilié à Multica ni approuvé par ses auteurs.
-
-*English: a small CLI and GitHub Action that keeps each teammate's coding agents inside their own area of a repository, and assigns issues by skill, token budget and available time.*
 
 > **État : prototype 0.2.** Les échanges avec Multica ont été essayés sur un vrai serveur local, compilé depuis ses sources du 22 décembre 2026, avec des agents simulés. L'outil n'a pas encore servi à une vraie équipe et la GitHub Action n'a pas encore tourné sur GitHub.
 
