@@ -1,17 +1,17 @@
-# Teamworkflow
+# Crew
 
 [Français](README.md) · English
 
-*Team + work + flow: teamwork that keeps its workflow.*
+*Your team is the crew. So are your agents.*
 
 **For hackathon teams and group projects where everyone codes with AI agents.**
 
-Teamworkflow does two jobs for a team of 2 to 6 people sharing one repository:
+Crew does two jobs for a team of 2 to 6 people sharing one repository:
 
 - it keeps each person's agents in that person's part of the code;
 - it splits the work according to skills, time and AI budget, and says in advance what to drop if time runs out.
 
-> **Early prototype.** It has automated tests, but no real team has used it yet. In French, the tool is called *Équipage* ("crew"), so the command you type is `equipage`. Its commands, messages and settings are in French; this page translates the ones you need.
+> **Early prototype.** It has automated tests, but no real team has used it yet. Crew is the English name of *Équipage*, so the command you type is `equipage`. Its commands, messages and settings are in French; this page translates the ones you need.
 
 ## The problem
 
@@ -37,7 +37,7 @@ Think of a restaurant kitchen. Each cook has a station. If the pastry chef needs
 
 ```mermaid
 flowchart LR
-    T["Team file:<br/>who owns what,<br/>time, AI budget"] --> E{{"Teamworkflow"}}
+    T["Team file:<br/>who owns what,<br/>time, AI budget"] --> E{{"Crew"}}
     L["Task list:<br/>priorities"] --> E
     E --> P["Plan: who does what,<br/>and what to drop"]
     P --> W["Everyone builds<br/>with their agents"]
@@ -68,7 +68,7 @@ personnes:                     # people
 
 ### 2. Get a plan
 
-List your tasks in `issues.yml`, with a priority and a rough estimate for each. Teamworkflow works out who should do what. This is the result for the example team it comes with, translated and shortened:
+List your tasks in `issues.yml`, with a priority and a rough estimate for each. Crew works out who should do what. This is the result for the example team it comes with, translated and shortened:
 
 ```text
 1. Database for accounts      -> Bruno   (helping out)
@@ -83,14 +83,14 @@ Below the cut line
    CSV export                    not enough time or budget left
 ```
 
-Important tasks come first. Teamworkflow then keeps people in their own specialty as much as it can, and lightens the load of the busiest person. The CSV export is dropped on paper, before anyone spends the night on it.
+Important tasks come first. Crew then keeps people in their own specialty as much as it can, and lightens the load of the busiest person. The CSV export is dropped on paper, before anyone spends the night on it.
 
 ### 3. Build, each in your own area
 
 If Alice's agent touches Bruno's server, the check stops it and names the owner:
 
 ```text
-Teamworkflow: blocked. 1 file outside Alice's area.
+Crew: blocked. 1 file outside Alice's area.
 - server, owned by Bruno: apps/api/routes.py
 ```
 
@@ -115,13 +115,13 @@ equipage repartir issues.yml     # shows the plan
 
 Commit and push the new files, including the `.github` folder.
 
-**Then everyone else**, after pulling those files, installs Teamworkflow with the same first two commands. **Each person**, the first one included, turns on the check in their own copy of the project:
+**Then everyone else**, after pulling those files, installs Crew with the same first two commands. **Each person**, the first one included, turns on the check in their own copy of the project:
 
 ```bash
 equipage crochet --moi alice     # use your own name from equipe.yml
 ```
 
-If you installed Teamworkflow in a virtual environment, keep it activated when you commit.
+If you installed Crew in a virtual environment, keep it activated when you commit.
 
 **To ask for a change in someone else's area:**
 
@@ -142,7 +142,7 @@ This prints a request you can send. Add `--ouvrir github` to open it as a GitHub
 4. **Merge small pieces often**, most important first.
 5. **When you fall behind, follow the cut line** instead of reopening the debate at 4 a.m.
 
-For a very short event, set `mode: avertir` (warn) in `equipe.yml`. Teamworkflow then points out problems without blocking anyone.
+For a very short event, set `mode: avertir` (warn) in `equipe.yml`. Crew then points out problems without blocking anyone.
 
 ## For a semester project
 
@@ -169,6 +169,6 @@ The same setup works over several weeks, and a few habits matter more:
 
 ## Going further
 
-The [French page](README.md) has the technical details, the research behind the idea, and how to use Teamworkflow with [Multica](https://github.com/multica-ai/multica), a shared task board for people and agents. Teamworkflow is independent from Multica and works without it.
+The [French page](README.md) has the technical details, the research behind the idea, and how to use Crew with [Multica](https://github.com/multica-ai/multica), a shared task board for people and agents. Crew is independent from Multica and works without it.
 
 [MIT](LICENSE) license.
