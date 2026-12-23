@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "equipage"
+version = "0.2.0"
+description = "Compagnon de Multica et de GitHub : domaines protégés et répartition des tâches pour les équipes de 2 à 6 personnes qui pilotent chacune leurs agents."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6", "numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+equipage = "equipage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+equipage = ["modeles/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,23 @@
+name: Équipage
+description: Signale les fichiers d'une pull request qui sortent du domaine de son auteur.
+inputs:
+  jeton:
+    description: Jeton avec lecture du contenu et des pull requests.
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Vérifier les domaines
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.jeton }}
+        DEPOT: ${{ github.repository }}
+        PR: ${{ github.event.pull_request.number }}
+        PYTHONPATH: ${{ github.action_path }}/src
+      # Seul PyYAML sert ici : inutile d'installer le solveur.
+      run: |
+        python -m pip install --quiet "PyYAML>=6"
+        python -P -m equipage verifier --depot "$DEPOT" --pr "$PR"

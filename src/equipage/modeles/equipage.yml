@@ -1,0 +1,20 @@
+name: Équipage
+on:
+  pull_request:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: equipage-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  domaines:
+    runs-on: ubuntu-latest
+    steps:
+      # Version épinglée : changer le numéro pour mettre à jour.
+      - uses: pierreduh/team-workflow@v0.2.0

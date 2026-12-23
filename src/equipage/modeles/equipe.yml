@@ -1,0 +1,52 @@
+# Qui possède quoi, et avec quelles ressources. À adapter à votre équipe.
+version: 1
+mode: bloquer          # ou « avertir » pour essayer sans rien bloquer
+responsable: dana      # gère ce fichier, .github/ et l'intégration
+orphelins: avertir     # fichiers sans propriétaire : « bloquer » pour tout couvrir
+
+domaines:
+  interface:
+    description: écrans et parcours
+    chemins: [/apps/web/]
+  serveur:
+    description: API et services
+    chemins: [/apps/api/]
+  donnees:
+    description: schémas et migrations
+    chemins: [/db/]
+  qualite:
+    description: tests de bout en bout
+    chemins: [/e2e/]
+
+# Modifiables par tout le monde.
+partage: [/package-lock.json, /README.md]
+
+personnes:
+  alice:
+    github: alice-exemple
+    domaines: [interface]
+    renfort: [qualite]       # peut aider ici, avec l'accord du propriétaire
+    heures: 10               # temps humain : cadrer, relire, intégrer
+    agents:
+      - {nom: claude-alice, modele: Claude Code, jetons: 4M, niveau: 2, multica: Claude Alice}
+  bruno:
+    github: bruno-exemple
+    domaines: [serveur]
+    renfort: [donnees]
+    heures: 8
+    agents:
+      - {nom: codex-bruno, modele: Codex, jetons: 5M, niveau: 2, multica: Codex Bruno}
+      - {nom: claude-bruno, modele: Claude Code, jetons: 3M, niveau: 3, multica: Claude Bruno}
+  chloe:
+    github: chloe-exemple
+    domaines: [donnees]
+    heures: 6
+    agents:
+      - {nom: cursor-chloe, modele: Cursor, jetons: 1.5M, niveau: 1, multica: Cursor Chloe}
+  dana:
+    github: dana-exemple
+    domaines: [qualite]
+    renfort: [interface]
+    heures: 10
+    agents:
+      - {nom: claude-dana, modele: Claude Code, jetons: 4M, niveau: 2, multica: Claude Dana}

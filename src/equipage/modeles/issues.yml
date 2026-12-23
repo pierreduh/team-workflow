@@ -1,0 +1,58 @@
+# priorite : 1 = la plus urgente. heures : temps humain. jetons : 800000, 800k ou 1.5M.
+# niveau : exigence minimale envers l'agent (facultatif). apres : issues à finir avant.
+issues:
+  - id: BD-1
+    titre: Schéma des comptes et des sessions
+    domaine: donnees
+    priorite: 1
+    heures: 2
+    jetons: 600k
+    criteres: [La migration s'applique et se retire sans perte]
+  - id: API-1
+    titre: Contrat et routes de connexion
+    domaine: serveur
+    priorite: 1
+    heures: 3
+    jetons: 1.5M
+    niveau: 3
+    apres: [BD-1]
+    criteres: [Le contrat OpenAPI est validé par l'interface, Une session expirée renvoie 401]
+  - id: WEB-1
+    titre: Écran de connexion
+    domaine: interface
+    priorite: 1
+    heures: 3
+    jetons: 1.2M
+    apres: [API-1]
+  - id: E2E-1
+    titre: Parcours de connexion testé de bout en bout
+    domaine: qualite
+    priorite: 2
+    heures: 2
+    jetons: 800k
+    apres: [WEB-1]
+  - id: BD-2
+    titre: Historique des commandes
+    domaine: donnees
+    priorite: 2
+    heures: 3
+    jetons: 1.2M
+  - id: WEB-2
+    titre: Tableau de bord
+    domaine: interface
+    priorite: 2
+    heures: 5
+    jetons: 2M
+  - id: WEB-3
+    titre: Profil et préférences
+    domaine: interface
+    priorite: 3
+    heures: 4
+    jetons: 1.5M
+  - id: API-2
+    titre: Exportation en CSV
+    domaine: serveur
+    priorite: 4
+    heures: 6
+    jetons: 2M
+    apres: [BD-2]
